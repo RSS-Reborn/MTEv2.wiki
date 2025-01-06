@@ -67,3 +67,6 @@ tifffile
 5. Verify `Wand` and `tiffile` are listed after running `pip list` in cmd.
 6. Verify `nvtt_export -h` in cmd is recognized.
 7. Verify `topoconv` in cmd is recognized.
+
+If all of these checks succeed, congrats! 
+Download: https://github.com/RSS-Reborn/MTEv2/blob/main/_workflow.py
