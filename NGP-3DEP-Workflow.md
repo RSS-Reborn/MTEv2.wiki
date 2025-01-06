@@ -59,11 +59,14 @@ In the selection manager, go to the download section, on the left press 15. I pe
 
 After the window disappears, hit the green selection button again, and press apply.
 
-Go to the stitch section, input the path to your work directory into the save to box, the colormap name **must** be the coords followed by _color.tif
+Go to the stitch section, select GeoTIFF as the output format, input the path to your work directory into the save to box, the colormap name **must** be the coords followed by _color.tif
 
 For `USGS_13_n27w100_20240925` -> n27w100_color.tif``
 
 Select which mapping service you'd like to use, I traditionally use Google - Satellite, select Zoom: 15, Press Start.
+
+![image](https://github.com/user-attachments/assets/937de241-cf57-4ed1-ad55-dd3dbd863eb3)
+
 
 Your working directory should now look like this 
 ![image](https://github.com/user-attachments/assets/56563cc6-66e7-4d80-a0b2-0a66e20f8d87)
