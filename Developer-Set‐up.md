@@ -70,3 +70,5 @@ tifffile
 
 If all of these checks succeed, congrats! 
 Download: https://github.com/RSS-Reborn/MTEv2/blob/main/_workflow.py
+
+Place it in a folder you feel comfortable working in, in other sections this will be called your "work directory".
