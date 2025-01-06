@@ -56,4 +56,14 @@ tifffile
 >
 > It is required that you also add TopoConv to your path.
 
+---
 
+### Verification
+
+1. Verify SASPlanet runs and displays imagery
+2. Verify C:\OSGeo4W\OSGeo4W.bat exists
+3. Verify `magick -help` in cmd is recognized.
+4. Verify typing `python` in cmd enters python mode.
+5. Verify `Wand` and `tiffile` are listed after running `pip list` in cmd.
+6. Verify `nvtt_export -h` in cmd is recognized.
+7. Verify `topoconv` in cmd is recognized.
