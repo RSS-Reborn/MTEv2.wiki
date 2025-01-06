@@ -18,7 +18,7 @@ To automate the tiles properly we're going to need a few programs.
 >
 > As of (05/01/2025) use the 3rd link there, the Download the Full Version with Fixed Map Errors.
 >
-> Extract it to your desktop, press G and verify the google satellite imagery is visible.
+> Extract it to your desktop, open SASPlanet, press G and verify the google satellite imagery is visible.
 
 
 2. OSGeo4W can be found here https://www.osgeo.org/projects/osgeo4w/
