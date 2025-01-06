@@ -10,29 +10,50 @@ Before we start creating our own tiles, we're going to need to go over some of t
 
 ---
 
-Luckily we'll only *need* three programs, that being SASPlanet, OSGeo4W and ImageMagick, starting with SAS planet which can be found here: https://sasplanet.geojamal.com/2024/08/download-sas-planet-2024-explore-world.html
+To automate the tiles properly we're going to need quite a few programs.
 
-As of (05/01/2025) use the 3rd link there, the Download the Full Version with Fixed Map Errors.
+1. Starting with SASPlanet which can be found here: https://sasplanet.geojamal.com/2024/08/download-sas-planet-2024-explore-world.html
 
-Extract it to your desktop, press G and verify the google satellite imagery is visible.
+> SASPlanet will be our primary source to grab imagery.
+>
+> As of (05/01/2025) use the 3rd link there, the Download the Full Version with Fixed Map Errors.
+>
+> Extract it to your desktop, press G and verify the google satellite imagery is visible.
 
 
-OSGeo4W can be found here https://www.osgeo.org/projects/osgeo4w/ and includes a variety of GIS tools, including GDAL which will be vital for re-projecting imagery.
+2. OSGeo4W can be found here https://www.osgeo.org/projects/osgeo4w/
 
-If you can, it is ideal install OSGeo4W on your C: drive, as this is the default path in the scripts.
+> OSGeo4W includes a variety of GIS tools, including GDAL which will be vital for re-projecting imagery.
+>
+> If you can, it is ideal install OSGeo4W on your C: drive, as this is the default path in the scripts.
 
-ImageMagick can be found here https://imagemagick.org/script/download.php
+3. ImageMagick can be found here https://imagemagick.org/script/download.php
 
----
+> ImageMagick is a very nice CLI image editor with a python hook called wand
 
-If you don't have python, now's the time to install it, https://www.python.org/.
 
-I personally used Python 3.11.4, but other versions will *probably* work.
+4. If you don't have python, now's the time to install it, https://www.python.org/.
 
-Use `pip install` to download
+> I personally used Python 3.11.4, but other versions will *probably* work.
+
+5. Use `pip install` to download
 ```
 wand
 tifffile
 ```
-If you don't have Visual Studio Code I'd highly advise you do that as well as it'll make managing the scripts incredibly easy.
+
+5. (Optional) If you don't have Visual Studio Code I'd highly advise you do that as well as it'll make managing the scripts incredibly easy. https://code.visualstudio.com/
+
+6. Nvidia Texture Tools, or NVTT, https://developer.nvidia.com/texture-tools-exporter
+
+> NVTT has a CLI interface allowing the automation of textures to DDS
+>
+> It is required that you add NVTT_export to your path, read here on how to do that https://stackoverflow.com/a/41895179
+
+7. TopoConv, the original source for which is [here](https://github.com/KSP-RO/RSS-Textures/tree/master/tools/TopoConv), only `/bin/TopoConv.exe` is required
+
+> TopoConv is capable exporting 16 bit heightmaps to R16 DDS.
+>
+> It is required that you also add TopoConv to your path.
+
 
