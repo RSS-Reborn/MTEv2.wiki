@@ -24,6 +24,9 @@ Inside of the `_workflow.py`, replace the bottom command with `workflows.NGP_3DE
 
 where HEIGHTMAP is the heightmap name, and MY_MODPATH is the path to your textures folder.
 
+For my example this is:
+`workflows.NGP_3DEP("USGS_13_n27w100_20240925.tif", "Sol-Addons/PluginData/03_Earth/Tiles")`
+
 
 ### Downloading Colormap Data:
 
