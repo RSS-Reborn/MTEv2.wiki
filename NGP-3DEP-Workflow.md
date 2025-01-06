@@ -61,7 +61,7 @@ After the window disappears, hit the green selection button again, and press app
 
 Go to the stitch section, select GeoTIFF as the output format, input the path to your work directory into the save to box, the colormap name **must** be the coords followed by _color.tif
 
-For `USGS_13_n27w100_20240925` -> n27w100_color.tif``
+For `USGS_13_n27w100_20240925` -> `n27w100_color.tif`
 
 Select which mapping service you'd like to use, I traditionally use Google - Satellite, select Zoom: 15, Press Start.
 
