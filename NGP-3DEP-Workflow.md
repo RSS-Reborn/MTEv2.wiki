@@ -45,8 +45,96 @@ On the top bar press the
 
 For this example I'm using `USGS_13_n27w100_20240925`. The coordinates listed in the 3DEP images are the upper left corner, meaning the first Lat should just be the same, and the first Long should be the same.
 
-The second lat will be the lat -1, so N26 in this case, and the second long will be the long -1, or 99 in this case.
+The second lat will be the lat -1, so N26 in this case, and the second long will be the long -1, or 99 in this case. Press apply.
 
 ![image](https://github.com/user-attachments/assets/33d539ae-95d1-4e7b-831a-d1718326496c)
 
 Zooming in should yield something similar to this.
+
+In the selection manager, go to the download section, on the left press 15. I personally check `Close download window once finish` but this is personal preference. Press start.
+
+
+After the window disappears, hit the green selection button again, and press apply.
+
+Go to the stitch section, input the path to your work directory into the save to box, the colormap name **must** be the coords followed by _color.tif
+
+For `USGS_13_n27w100_20240925` -> n27w100_color.tif``
+
+Select which mapping service you'd like to use, I traditionally use Google - Satellite, select Zoom: 15, Press Start.
+
+Your working directory should now look like this 
+![image](https://github.com/user-attachments/assets/56563cc6-66e7-4d80-a0b2-0a66e20f8d87)
+
+Open a terminal and use `python _workflow.py` and the script should start.
+
+You should be left with:
+
+![image](https://github.com/user-attachments/assets/7d7e344a-e38e-4f00-b26a-24f06a58f9fd)
+
+---
+### Moving to KSP
+
+The text file the script generates is not recognized by KSP itself, but can simply be put in a module manager patch.
+
+The raw output from the script:
+```
+BoundedDecal
+{
+	heightMap = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Height.dds
+	colorMap  = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Color.dds
+	offset = 42.361211566338596
+	deformity = 1478.4522392614633
+	maxLong = -99
+	minLong = -100
+	maxLat = 27
+	minLat = 26
+	order = 21
+}
+```
+
+To turn this into a module manager patch we can wrap our `BoundedDecal` in:
+```
+@Kopernicus:AFTER[RealSolarSystem]
+{
+    @Body[Earth]
+    {
+        @PQS
+        {
+            @Mods
+            {
+                // PQS Mods go here
+            }
+        }
+    }
+}
+```
+
+Giving us the final form
+```
+@Kopernicus:AFTER[RealSolarSystem]
+{
+    @Body[Earth]
+    {
+        @PQS
+        {
+            @Mods
+            {
+                BoundedDecal
+                {
+	                heightMap = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Height.dds
+	                colorMap  = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Color.dds
+	                offset = 42.361211566338596
+	                deformity = 1478.4522392614633
+	                maxLong = -99
+	                minLong = -100
+	                maxLat = 27
+	                minLat = 26
+	                order = 21
+                }
+            }
+        }
+    }
+}
+```
+
+After placing our .DDS textures at the specified locations, the game should load our tiles properly.
