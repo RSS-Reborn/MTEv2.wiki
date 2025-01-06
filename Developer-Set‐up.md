@@ -10,7 +10,7 @@ Before we start creating our own tiles, we're going to need to go over some of t
 
 ---
 
-To automate the tiles properly we're going to need quite a few programs.
+To automate the tiles properly we're going to need a few programs.
 
 1. Starting with SASPlanet which can be found here: https://sasplanet.geojamal.com/2024/08/download-sas-planet-2024-explore-world.html
 
