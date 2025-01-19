@@ -20,12 +20,12 @@ Place this tif file inside of the same folder as the script.
 
 ![image](https://github.com/user-attachments/assets/31e4c935-fd1d-4b84-b647-cf418b75e655)
 
-Inside of the `_workflow.py`, replace the bottom command with `workflows.NGP_3DEP("HEIGHTMAP", "MY_MODPATH")`
+Inside of the `_workflow.py`, replace the bottom command with `workflows.NASA_SRTM(HEIGHTMAP_NAME, TEXTURE_PATH, MOD_TAG, BODY_NAME)`
 
-where HEIGHTMAP is the heightmap name, and MY_MODPATH is the path to your textures folder.
+where HEIGHTMAP_NAME is the heightmap name, and TEXTURE_PATH is the path to your textures folder, MOD_TAG is whichever planet mod you are using (RealSolarSystem or SolSystem) and BODY_NAME is whichever body you want this config to apply to.
 
 For my example this is:
-`workflows.NGP_3DEP("USGS_13_n27w100_20240925.tif", "Sol-Addons/PluginData/03_Earth/Tiles")`
+`workflows.NGP_3DEP("USGS_13_n27w100_20240925.tif", "Sol-Addons/PluginData/03_Earth/Tiles", "RealSolarSystem", "Earth")`
 
 
 ### Downloading Colormap Data:
@@ -80,67 +80,6 @@ You should be left with:
 ---
 ### Moving to KSP
 
-The text file the script generates is not recognized by KSP itself, but can simply be put in a module manager patch.
+The .cfg file the generator outputs can be used directly in KSP itself now, just double check your textures go in the same path as what's in the config and place it anywhere in GameData!
 
-The raw output from the script:
-```
-BoundedDecal
-{
-	heightMap = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Height.dds
-	colorMap  = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Color.dds
-	offset = 42.361211566338596
-	deformity = 1478.4522392614633
-	maxLong = -99
-	minLong = -100
-	maxLat = 27
-	minLat = 26
-	order = 21
-}
-```
-
-To turn this into a module manager patch we can wrap our `BoundedDecal` in:
-```
-@Kopernicus:AFTER[RealSolarSystem]
-{
-    @Body[Earth]
-    {
-        @PQS
-        {
-            @Mods
-            {
-                // PQS Mods go here
-            }
-        }
-    }
-}
-```
-
-Giving us the final form
-```
-@Kopernicus:AFTER[RealSolarSystem]
-{
-    @Body[Earth]
-    {
-        @PQS
-        {
-            @Mods
-            {
-                BoundedDecal
-                {
-	                heightMap = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Height.dds
-	                colorMap  = Sol-Addons/PluginData/03_Earth/Tiles/n27w100_Color.dds
-	                offset = 42.361211566338596
-	                deformity = 1478.4522392614633
-	                maxLong = -99
-	                minLong = -100
-	                maxLat = 27
-	                minLat = 26
-	                order = 21
-                }
-            }
-        }
-    }
-}
-```
-
-After placing our .DDS textures at the specified locations, the game should load our tiles properly.
+After placing our .DDS textures at the specified locations in the config, the game should load our tiles properly.
